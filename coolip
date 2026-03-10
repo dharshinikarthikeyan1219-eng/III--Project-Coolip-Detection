@@ -1,0 +1,145 @@
+#define MQ3pin A0      // Analog pin for MQ-3
+#define MQ4pin A1      // Analog pin for MQ-4
+#define buzzerPin 8    // Digital pin for buzzer
+
+float mq3Value;
+float mq4Value;
+
+// Define expected ranges for normalization
+const float MQ3_MIN = 300;  // minimal normal value
+const float MQ3_MAX = 700;  // maximal value
+const float MQ4_MIN = 10;
+const float MQ4_MAX = 30;
+
+void setup() {
+  Serial.begin(9600);
+  Serial.println("MQ sensors ready");
+
+  pinMode(MQ3pin, INPUT);
+  pinMode(MQ4pin, INPUT);
+  pinMode(buzzerPin, OUTPUT);  // Buzzer as output
+
+  delay(500);
+}
+
+void loop() {
+  // Read analog values
+  mq3Value = analogRead(MQ3pin);  // 0 - 1023
+  mq4Value = analogRead(MQ4pin);  // 0 - 1023
+
+  // Convert to percentage of full ADC
+  float mq3PercentADC = (mq3Value / 1023.0) * 100;
+  float mq4PercentADC = (mq4Value / 1023.0) * 100;
+
+  // Normalize readings to expected ranges for overall tobacco percentage
+  float mq3Normalized = ((mq3Value - MQ3_MIN) / (MQ3_MAX - MQ3_MIN)) * 100;
+  float mq4Normalized = ((mq4Value - MQ4_MIN) / (MQ4_MAX - MQ4_MIN)) * 100;
+
+  // Clamp values between 0-100%
+  mq3Normalized = constrain(mq3Normalized, 0, 100);
+  mq4Normalized = constrain(mq4Normalized, 0, 100);
+
+  // Overall tobacco percentage (average of normalized MQ3 and MQ4)
+  float overallPercentage = (mq3Normalized + mq4Normalized) / 2.0;
+
+  // Print ADC values and percentages
+  Serial.print("MQ-3: ");
+  Serial.print(mq3Value);
+  Serial.print(" | ADC %: ");
+  Serial.print(mq3PercentADC, 1);
+  Serial.print(" | Normalized %: ");
+  Serial.println(mq3Normalized, 1);
+
+  Serial.print("MQ-4: ");
+  Serial.print(mq4Value);
+  Serial.print(" | ADC %: ");
+  Serial.print(mq4PercentADC, 1);
+  Serial.print(" | Normalized %: ");
+  Serial.println(mq4Normalized, 1);
+
+  Serial.print("Overall Tobacco Usage %: ");
+  Serial.println(overallPercentage, 1);
+
+  // Detection logic
+  if (mq3Value >= 600 && mq4Value >= 30) {
+    Serial.println("Cool Lip is detected!");
+    digitalWrite(buzzerPin, HIGH);  // Turn buzzer on
+  } else {
+    digitalWrite(buzzerPin, LOW);   // Turn buzzer off
+  }
+
+  Serial.println("-----------------------");
+  delay(500);
+}#define MQ3pin A0      // Analog pin for MQ-3
+#define MQ4pin A1      // Analog pin for MQ-4
+#define buzzerPin 8    // Digital pin for buzzer
+
+float mq3Value;
+float mq4Value;
+
+// Define expected ranges for normalization
+const float MQ3_MIN = 300;  // minimal normal value
+const float MQ3_MAX = 700;  // maximal value
+const float MQ4_MIN = 10;
+const float MQ4_MAX = 30;
+
+void setup() {
+  Serial.begin(9600);
+  Serial.println("MQ sensors ready");
+
+  pinMode(MQ3pin, INPUT);
+  pinMode(MQ4pin, INPUT);
+  pinMode(buzzerPin, OUTPUT);  // Buzzer as output
+
+  delay(500);
+}
+
+void loop() {
+  // Read analog values
+  mq3Value = analogRead(MQ3pin);  // 0 - 1023
+  mq4Value = analogRead(MQ4pin);  // 0 - 1023
+
+  // Convert to percentage of full ADC
+  float mq3PercentADC = (mq3Value / 1023.0) * 100;
+  float mq4PercentADC = (mq4Value / 1023.0) * 100;
+
+  // Normalize readings to expected ranges for overall tobacco percentage
+  float mq3Normalized = ((mq3Value - MQ3_MIN) / (MQ3_MAX - MQ3_MIN)) * 100;
+  float mq4Normalized = ((mq4Value - MQ4_MIN) / (MQ4_MAX - MQ4_MIN)) * 100;
+
+  // Clamp values between 0-100%
+  mq3Normalized = constrain(mq3Normalized, 0, 100);
+  mq4Normalized = constrain(mq4Normalized, 0, 100);
+
+  // Overall tobacco percentage (average of normalized MQ3 and MQ4)
+  float overallPercentage = (mq3Normalized + mq4Normalized) / 2.0;
+
+  // Print ADC values and percentages
+  Serial.print("MQ-3: ");
+  Serial.print(mq3Value);
+  Serial.print(" | ADC %: ");
+  Serial.print(mq3PercentADC, 1);
+  Serial.print(" | Normalized %: ");
+  Serial.println(mq3Normalized, 1);
+
+  Serial.print("MQ-4: ");
+  Serial.print(mq4Value);
+  Serial.print(" | ADC %: ");
+  Serial.print(mq4PercentADC, 1);
+  Serial.print(" | Normalized %: ");
+  Serial.println(mq4Normalized, 1);
+
+  Serial.print("Overall Tobacco Usage %: ");
+  Serial.println(overallPercentage, 1);
+
+  // Detection logic
+  if (mq3Value >= 600 && mq4Value >= 30) {
+    Serial.println("Cool Lip is detected!");
+    digitalWrite(buzzerPin, HIGH);  // Turn buzzer on
+  } else {
+    digitalWrite(buzzerPin, LOW);   // Turn buzzer off
+  }
+
+  Serial.println("-----------------------");
+  delay(500);
+}
